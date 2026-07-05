@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-Lingual Sentiment Analysis | mBERT / XLM-R Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <i class="ti ti-transfer-in"></i>
+          <span>CrossLingual<strong>NLP</strong></span>
+        </div>
+        <nav class="header-nav">
+          <a href="#demo">Demo</a>
+          <a href="#about">About</a>
+          <a href="#pipeline">Pipeline</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i class="ti ti-brain"></i>
+          Research Demo · NLP / Cross-Lingual Transfer
+        </div>
+        <h1>Sentiment Analysis Across Languages</h1>
+        <p class="hero-sub">
+          Explore how multilingual transformers like <strong>mBERT</strong> and <strong>XLM-R</strong>,
+          trained on English, generalise to <strong>Bengali</strong> — a low-resource Indo-Aryan language —
+          using zero-shot cross-lingual transfer.
+        </p>
+        <a href="#demo" class="btn-primary">Try the demo</a>
+      </div>
+    </section>
+
+    
+    <section class="about-section" id="about">
+      <div class="container">
+        <h2>What is cross-lingual transfer?</h2>
+        <div class="cards-grid">
+          <div class="info-card">
+            <div class="card-icon"><i class="ti ti-world"></i></div>
+            <h3>Low-resource languages</h3>
+            <p>Many Indian languages lack large labelled datasets needed to train NLP models from scratch. Bengali, despite having 230M+ speakers, is considered low-resource in NLP contexts.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon"><i class="ti ti-cpu"></i></div>
+            <h3>Multilingual transformers</h3>
+            <p>mBERT and XLM-R are trained on 100+ languages simultaneously, learning shared representations. This allows knowledge to transfer across language boundaries.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon"><i class="ti ti-arrows-transfer-up"></i></div>
+            <h3>Zero-shot transfer</h3>
+            <p>The model is fine-tuned only on English sentiment data, then directly applied to Bengali — no Bengali training examples needed. This is zero-shot cross-lingual transfer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="pipeline-section" id="pipeline">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="pipeline-visual">
+          <div class="pipe-step">
+            <div class="pipe-icon"><i class="ti ti-pencil"></i></div>
+            <div class="pipe-label">Input text</div>
+            <div class="pipe-sub">English or Bengali</div>
+          </div>
+          <div class="pipe-arrow"><i class="ti ti-arrow-right"></i></div>
+          <div class="pipe-step">
+            <div class="pipe-icon"><i class="ti ti-file-text"></i></div>
+            <div class="pipe-label">Tokenisation</div>
+            <div class="pipe-sub">SentencePiece subwords</div>
+          </div>
+          <div class="pipe-arrow"><i class="ti ti-arrow-right"></i></div>
+          <div class="pipe-step highlight">
+            <div class="pipe-icon"><i class="ti ti-brain"></i></div>
+            <div class="pipe-label">XLM-R / mBERT</div>
+            <div class="pipe-sub">Shared multilingual space</div>
+          </div>
+          <div class="pipe-arrow"><i class="ti ti-arrow-right"></i></div>
+          <div class="pipe-step">
+            <div class="pipe-icon"><i class="ti ti-chart-bar"></i></div>
+            <div class="pipe-label">Classification head</div>
+            <div class="pipe-sub">Trained on English labels</div>
+          </div>
+          <div class="pipe-arrow"><i class="ti ti-arrow-right"></i></div>
+          <div class="pipe-step">
+            <div class="pipe-icon"><i class="ti ti-mood-happy"></i></div>
+            <div class="pipe-label">Sentiment</div>
+            <div class="pipe-sub">Positive / Negative / Neutral</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="demo-section" id="demo">
+      <div class="container">
+        <h2>Live demo</h2>
+        <p class="section-sub">Type text in English or Bengali and see the model classify its sentiment in real time.</p>
+
+        <div class="demo-card">
+
+          
+          <div class="form-group">
+            <label class="form-label">Input language</label>
+            <div class="lang-toggle">
+              <button class="lang-btn active" id="btn-en" onclick="setLang('en')">
+                <i class="ti ti-circle-letter-e"></i> English (source)
+              </button>
+              <button class="lang-btn" id="btn-bn" onclick="setLang('bn')">
+                <i class="ti ti-circle-letter-b"></i> Bengali — বাংলা (target)
+              </button>
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label class="form-label" id="input-label">Enter English text</label>
+            <textarea
+              id="text-input"
+              class="text-input"
+              placeholder="Type something to analyse sentiment..."
+              oninput="onTextInput(this.value)"
+            ></textarea>
+            <div class="hint-box warning" id="script-warning" style="display:none;">
+              <i class="ti ti-info-circle"></i>
+              Please type in Bengali script (e.g. আমি খুশি), not Roman letters. Romanised Bengali (e.g. "ami khushi") is not supported.
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label class="form-label">Try an example</label>
+            <div class="examples-row" id="examples-row"></div>
+          </div>
+
+          
+          <button class="btn-analyse" id="analyze-btn" onclick="analyse()">
+            <i class="ti ti-sparkles"></i>
+            Analyse sentiment
+          </button>
+
+        
+          <div class="hint-box danger" id="error-box" style="display:none;">
+            <i class="ti ti-alert-circle"></i>
+            <span id="error-msg">Something went wrong. Please try again.</span>
+          </div>
+
+          
+          <div class="result-area" id="result-area" style="display:none;">
+            <div class="result-header">
+              <span class="result-title">Analysis result</span>
+              <span class="model-tag"><i class="ti ti-cpu"></i> <span id="model-used"></span></span>
+            </div>
+            <div class="result-body">
+              <div class="result-top">
+                <div>
+                  <div class="form-label">Sentiment</div>
+                  <span class="sentiment-badge" id="sentiment-badge"></span>
+                </div>
+                <div class="bars-wrap">
+                  <div class="form-label">Confidence scores</div>
+                  <div class="bar-row">
+                    <span class="bar-name">Positive</span>
+                    <div class="bar-track"><div class="bar-fill bar-positive" id="pos-bar" style="width:0%"></div></div>
+                    <span class="bar-val" id="pos-val">0%</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-name">Negative</span>
+                    <div class="bar-track"><div class="bar-fill bar-negative" id="neg-bar" style="width:0%"></div></div>
+                    <span class="bar-val" id="neg-val">0%</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-name">Neutral</span>
+                    <div class="bar-track"><div class="bar-fill bar-neutral" id="neu-bar" style="width:0%"></div></div>
+                    <span class="bar-val" id="neu-val">0%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="explanation-block" id="explanation-block"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Cross-Lingual Transfer for Very Low-Resource Indian Languages · Research Demo · NLP / mBERT / XLM-R</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
